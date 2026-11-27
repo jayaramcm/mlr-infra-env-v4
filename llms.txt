@@ -1,0 +1,23 @@
+# MLR Infra
+
+> MLR Infra (MLR Building Materials) is a concrete products manufacturer based in Hyderabad, Telangana, India. It makes solid concrete (CC) bricks, fly ash bricks, interlocking blocks, concrete paver blocks and precast RCC fencing (up to 6.6 ft), including custom-sized blocks. Its distinguishing model is on-site manufacturing: equipment, production teams, materials and labour are mobilised to the customer's project site, with one point of contact.
+
+Key facts: about 5 years in the market, 30+ projects delivered, 23 districts across 5 states (Telangana, Andhra Pradesh, Tamil Nadu, Maharashtra, Karnataka), pan-India on request after assessment. Baseline output of 3,000-4,000 bricks per day, scalable once machinery is on site. Head office: #5-40, Kollur, Tellapur, Hyderabad - 502300. Phone: +91 94905 57886, +91 93475 57886. Email: info@mlrinfra.com.
+
+## Main pages
+
+- [Home](https://mlrinfra.com/): Single-page site covering About, Products, Projects, How We Work, FAQ and Contact (quote estimator and enquiry form).
+- [Products](https://mlrinfra.com/#products): Bricks, paver blocks, precast fencing, specification and supply matrix.
+- [Projects](https://mlrinfra.com/#projects): Selected industrial, residential, healthcare and institutional projects.
+- [How We Work](https://mlrinfra.com/#how-we-work): Four-stage process (Assess, Mobilise, Manufacture, Handover) and service regions.
+- [FAQ](https://mlrinfra.com/#faq): Products, sizes, paver use, precast fencing, on-site setup requirements.
+- [Contact](https://mlrinfra.com/#contact): Indicative quantity estimator and project enquiry form.
+
+## Blog
+
+- [The MLR Infra Knowledge Journal](https://mlrinfra.com/blog.html): Construction guides and product insights.
+- [Why Choose a Reliable Concrete Paver Blocks Supplier in Hyderabad?](https://mlrinfra.com/reliable-concrete-paver-blocks-supplier-hyderabad/): Guide to paver block quality, interlocking designs, local manufacturers and a supplier selection checklist (Nov 10, 2026).
+
+## Optional
+
+- [Full site content for LLMs](https://mlrinfra.com/llms-full.txt): Expanded plain-text version of the site's content.
