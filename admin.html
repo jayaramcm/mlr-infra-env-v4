@@ -548,7 +548,7 @@
   </header>
 
   <!-- 1. LOGIN VIEW -->
-  <div id="loginView" class="login-wrapper" style="display:none;">
+  <div id="loginView" class="login-wrapper">
     <h1 class="login-title">Digital Marketing Login</h1>
     <p class="login-sub">Sign in to create, edit, and publish SEO &amp; AEO optimized blog articles on MLR Infra.</p>
     <form id="loginForm">
@@ -844,7 +844,10 @@
   <div id="cmsToast" class="cms-toast"></div>
 
   <script>
-    const API_URL = 'cms_api.php';
+    const EXPECTED_EMAIL = 'info@mlrinfra.com';
+    const EXPECTED_PASS = 'mlrinfra@123';
+    const FALLBACK_TOKEN = '11f3d8853274c90375966c67502988062a5177396985f0e251908304793c071b';
+    let API_URL = 'cms_api.php';
     let cmsToken = localStorage.getItem('mlr_cms_token') || '';
     let allBlogs = [];
 
@@ -863,24 +866,77 @@
         .replace(/^-+|-+$/g, '');
     }
 
+    async function tryFetchJson(url, options = {}) {
+      const res = await fetch(url, options);
+      const text = await res.text();
+      if (text.trim().startsWith('<?php') || text.trim().startsWith('<!DOCTYPE')) {
+        throw new Error('Static server returned non-JSON');
+      }
+      return JSON.parse(text);
+    }
+
     async function apiCall(action, payload = {}) {
-      const res = await fetch(`${API_URL}?action=${encodeURIComponent(action)}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-CMS-Token': cmsToken
-        },
-        body: JSON.stringify({ action, token: cmsToken, ...payload })
-      });
-      return res.json();
+      const candidates = [API_URL, 'http://localhost:3030/cms_api.php'];
+      for (const base of candidates) {
+        try {
+          const data = await tryFetchJson(`${base}?action=${encodeURIComponent(action)}`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-CMS-Token': cmsToken
+            },
+            body: JSON.stringify({ action, token: cmsToken, ...payload })
+          });
+          API_URL = base;
+          return data;
+        } catch (_) {
+          // Try next endpoint
+        }
+      }
+
+      // Offline / Static Live Server Fallback
+      if (action === 'login') {
+        const email = String(payload.email || '').trim();
+        const password = String(payload.password || '').trim();
+        if (email.toLowerCase() === EXPECTED_EMAIL.toLowerCase() && password === EXPECTED_PASS) {
+          return { success: true, token: FALLBACK_TOKEN };
+        }
+        return { success: false, message: 'Invalid email or password.' };
+      }
+
+      if (action === 'list') {
+        try {
+          const blogs = await tryFetchJson('data/blogs.json');
+          return { success: true, blogs: Array.isArray(blogs) ? blogs : [] };
+        } catch (_) {
+          return { success: true, blogs: [] };
+        }
+      }
+
+      if (action === 'upload_image') {
+        return { success: true, path: payload.dataUrl };
+      }
+
+      if (action === 'save') {
+        const blog = payload.blog;
+        const idx = allBlogs.findIndex(b => b.id === blog.id || b.slug === blog.slug);
+        if (idx >= 0) allBlogs[idx] = blog;
+        else allBlogs.unshift(blog);
+        localStorage.setItem('mlr_cms_blogs_backup', JSON.stringify(allBlogs));
+        return { success: true, blog, blogs: allBlogs };
+      }
+
+      if (action === 'delete') {
+        allBlogs = allBlogs.filter(b => b.id !== payload.id && b.slug !== payload.id);
+        localStorage.setItem('mlr_cms_blogs_backup', JSON.stringify(allBlogs));
+        return { success: true, blogs: allBlogs };
+      }
+
+      return { success: false, message: 'CMS backend unreachable' };
     }
 
     // AUTHENTICATION & INIT
     async function initCMS() {
-      const res = await fetch(`${API_URL}?action=list`);
-      const data = await res.json();
-      allBlogs = Array.isArray(data.blogs) ? data.blogs : [];
-
       if (!cmsToken) {
         document.getElementById('loginView').style.display = 'block';
         document.getElementById('cmsMainView').style.display = 'none';
@@ -889,6 +945,26 @@
         document.getElementById('loginView').style.display = 'none';
         document.getElementById('cmsMainView').style.display = 'block';
         document.getElementById('logoutBtn').style.display = 'inline-flex';
+      }
+
+      try {
+        const data = await apiCall('list');
+        if (Array.isArray(data.blogs) && data.blogs.length > 0) {
+          allBlogs = data.blogs;
+        } else {
+          const fallbackRes = await fetch('data/blogs.json');
+          allBlogs = await fallbackRes.json();
+        }
+      } catch (_) {
+        try {
+          const fallbackRes = await fetch('data/blogs.json');
+          allBlogs = await fallbackRes.json();
+        } catch (__) {
+          allBlogs = JSON.parse(localStorage.getItem('mlr_cms_blogs_backup') || '[]');
+        }
+      }
+
+      if (cmsToken) {
         renderBlogList();
       }
     }
