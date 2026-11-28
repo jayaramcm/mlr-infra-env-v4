@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MLR Infra Blog CMS | Digital Marketing &amp; SEO Content Studio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="assets/mlr-favicon.svg">
+  <link rel="icon" type="image/png" href="assets/mlr-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,600..800;1,100..125,600..800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0B1F33;
+      --ink-light: #132C47;
+      --blue: #0056A7;
+      --blue-dark: #003B73;
+      --green: #8CC63F;
+      --bg: #F4F5F2;
+      --white: #FFFFFF;
+      --border: #D0E0EF;
+      --muted: #5A6B7C;
+      --danger: #D9383A;
+      --font-display: 'Archivo', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* TOP HEADER */
+    .cms-header {
+      background: var(--ink);
+      color: var(--white);
+      height: 68px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--green);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .cms-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cms-brand img {
+      height: 36px;
+      width: auto;
+    }
+
+    .cms-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(140, 198, 63, 0.16);
+      color: var(--green);
+      border: 1px solid rgba(140, 198, 63, 0.45);
+      padding: 4px 10px;
+    }
+
+    .cms-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cms-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 180ms ease;
+    }
+
+    .cms-btn-primary {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .cms-btn-primary:hover {
+      background: var(--blue-dark);
+    }
+
+    .cms-btn-green {
+      background: var(--green);
+      color: var(--ink);
+    }
+
+    .cms-btn-green:hover {
+      filter: brightness(0.95);
+    }
+
+    .cms-btn-outline {
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.25);
+      color: var(--white);
+    }
+
+    .cms-btn-outline:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .cms-btn-secondary {
+      background: var(--white);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    .cms-btn-secondary:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .cms-btn-danger {
+      background: #FFF5F5;
+      border-color: #FEB2B2;
+      color: var(--danger);
+    }
+
+    .cms-btn-danger:hover {
+      background: var(--danger);
+      color: var(--white);
+    }
+
+    /* LOGIN MODAL */
+    .login-wrapper {
+      max-width: 440px;
+      margin: 80px auto;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-top: 5px solid var(--blue);
+      box-shadow: 0 20px 50px rgba(11, 31, 51, 0.08);
+      padding: 36px 32px;
+    }
+
+    .login-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .login-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    /* MAIN CONTAINER */
+    .cms-container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    /* STATS BAR */
+    .cms-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .cms-kpi-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      padding: 18px 20px;
+    }
+
+    .cms-kpi-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .cms-kpi-val {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-top: 4px;
+    }
+
+    /* BLOG LIST TABLE */
+    .cms-panel {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 10px 30px rgba(11, 31, 51, 0.04);
+      margin-bottom: 28px;
+    }
+
+    .cms-panel-head {
+      padding: 18px 24px;
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .cms-panel-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .blog-list-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .blog-list-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 14px 20px;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .blog-list-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid #E2E8F0;
+      vertical-align: middle;
+      font-size: 14px;
+    }
+
+    .blog-row-thumb {
+      width: 84px;
+      height: 54px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .blog-row-title {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .blog-row-slug {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--blue);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 4px 10px;
+    }
+
+    .status-pill.published {
+      background: #EBF8E1;
+      color: #2E6F0E;
+      border: 1px solid #B7E49A;
+    }
+
+    .status-pill.draft {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+    }
+
+    /* EDITOR LAYOUT */
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form-section {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+
+    .form-section-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .form-section-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .char-count {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .cms-input,
+    .cms-textarea,
+    .cms-select {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--ink);
+      background: #F9FBFD;
+      border: 1.5px solid #CBD5E1;
+      padding: 10px 12px;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .cms-input:focus,
+    .cms-textarea:focus,
+    .cms-select:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: var(--white);
+    }
+
+    .cms-textarea {
+      min-height: 95px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    /* MINI FORMATTING TOOLBAR */
+    .format-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .fmt-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: #EDF2F7;
+      border: 1px solid #CBD5E1;
+      color: var(--ink);
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+
+    .fmt-btn:hover {
+      background: var(--blue);
+      color: var(--white);
+      border-color: var(--blue);
+    }
+
+    /* DYNAMIC ITEM CARDS (Sections & FAQs) */
+    .repeater-card {
+      border: 1.5px solid #D0E0EF;
+      background: #F8FAFC;
+      padding: 16px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .repeater-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .repeater-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue);
+      text-transform: uppercase;
+    }
+
+    /* GOOGLE SERP PREVIEW */
+    .serp-preview-box {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .serp-url {
+      font-size: 12px;
+      color: #202124;
+      margin-bottom: 4px;
+      word-break: break-all;
+    }
+
+    .serp-title {
+      font-size: 18px;
+      color: #1a0dab;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .serp-desc {
+      font-size: 13px;
+      color: #4d5156;
+      line-height: 1.45;
+    }
+
+    /* IMAGE PREVIEW */
+    .img-upload-box {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      background: #F8FAFC;
+      border: 1.5px dashed #94A3B8;
+      padding: 12px;
+      margin-top: 8px;
+    }
+
+    .img-preview-thumb {
+      width: 110px;
+      height: 72px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--ink);
+    }
+
+    .schema-pre {
+      background: var(--ink);
+      color: #A7F3D0;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 14px;
+      max-height: 260px;
+      overflow: auto;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    /* TOAST BANNER */
+    .cms-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: var(--white);
+      border-left: 5px solid var(--green);
+      padding: 14px 20px;
+      box-shadow: 0 16px 36px rgba(11, 31, 51, 0.25);
+      font-size: 13.5px;
+      font-weight: 600;
+      z-index: 9999;
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .editor-grid,
+      .cms-kpi-grid,
+      .field-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <header class="cms-header">
+    <div class="cms-brand">
+      <a href="index.html">
+        <img src="assets/mlr-logo-white.svg?v=4" alt="MLR Infra">
+      </a>
+      <span class="cms-badge">BLOG &amp; SEO CMS STUDIO</span>
+    </div>
+    <div class="cms-header-actions">
+      <a href="blog.html" target="_blank" class="cms-btn cms-btn-outline">View Live Blog Hub &nearr;</a>
+      <button type="button" id="logoutBtn" class="cms-btn cms-btn-outline" style="display:none;">Log Out</button>
+    </div>
+  </header>
+
+  <!-- 1. LOGIN VIEW -->
+  <div id="loginView" class="login-wrapper" style="display:none;">
+    <h1 class="login-title">Digital Marketing Login</h1>
+    <p class="login-sub">Sign in to create, edit, and publish SEO &amp; AEO optimized blog articles on MLR Infra.</p>
+    <form id="loginForm">
+      <div class="field-group">
+        <label class="field-label" for="loginEmail">Admin Email</label>
+        <input type="email" id="loginEmail" class="cms-input" value="info@mlrinfra.com" required>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" class="cms-input" placeholder="Enter CMS password" required>
+      </div>
+      <div id="loginError" style="color:var(--danger);font-size:13px;margin-bottom:12px;display:none;"></div>
+      <button type="submit" class="cms-btn cms-btn-primary" style="width:100%;justify-content:center;padding:12px;">
+        Sign In to CMS Dashboard &rarr;
+      </button>
+    </form>
+  </div>
+
+  <!-- 2. DASHBOARD & EDITOR VIEW -->
+  <div id="cmsMainView" class="cms-container" style="display:none;">
+
+    <!-- KPI SUMMARY -->
+    <div class="cms-kpi-grid">
+      <div class="cms-kpi-card">
+        <div class="cms-kpi-label">Total Articles</div>
+        <div class="cms-kpi-val" id="kpiTotal">0</div>
+      </div>
+      <div class="cms-kpi-card">
+        <div class="cms-kpi-label">Published Live</div>
+        <div class="cms-kpi-val" id="kpiPublished" style="color:#2E6F0E;">0</div>
+      </div>
+      <div class="cms-kpi-card">
+        <div class="cms-kpi-label">Auto-Generated Schemas</div>
+        <div class="cms-kpi-val">Article + FAQ</div>
+      </div>
+      <div class="cms-kpi-card">
+        <div class="cms-kpi-label">Auto-Synced Files</div>
+        <div class="cms-kpi-val" style="font-size:16px;margin-top:10px;">HTML &bull; Sitemap &bull; .htaccess</div>
+      </div>
+    </div>
+
+    <!-- LIST OF EXISTING BLOGS -->
+    <div class="cms-panel" id="blogListView">
+      <div class="cms-panel-head">
+        <div>
+          <h2 class="cms-panel-title">Published &amp; Draft Blog Posts</h2>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button type="button" id="newBlogBtn" class="cms-btn cms-btn-green">
+            + Create New Blog Post
+          </button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="blog-list-table">
+          <thead>
+            <tr>
+              <th>Cover</th>
+              <th>Article Title &amp; URL Slug</th>
+              <th>Category</th>
+              <th>Publish Date</th>
+              <th>FAQs</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="blogTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BLOG EDITOR STUDIO -->
+    <div id="blogEditorView" style="display:none;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+        <div>
+          <button type="button" id="backToListBtn" class="cms-btn cms-btn-secondary">&larr; Back to All Blogs</button>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button type="button" id="saveDraftBtn" class="cms-btn cms-btn-secondary">Save as Draft</button>
+          <button type="button" id="publishBlogBtn" class="cms-btn cms-btn-primary">Publish &amp; Generate Static SEO Page &rarr;</button>
+        </div>
+      </div>
+
+      <form id="blogEditorForm" onsubmit="return false;">
+        <input type="hidden" id="editId">
+
+        <div class="editor-grid">
+          <!-- LEFT COLUMN: ARTICLE CONTENT, SECTIONS & FAQS -->
+          <div>
+            <!-- 1. CORE HEADING & INTRO -->
+            <div class="form-section">
+              <div class="form-section-title">1. Article Headline &amp; Introduction</div>
+              <p class="form-section-desc">Enter the main H1 headline, lead subtitle, and opening paragraphs.</p>
+
+              <div class="field-group">
+                <label class="field-label" for="editTitle">H1 Article Title *</label>
+                <input type="text" id="editTitle" class="cms-input" placeholder="e.g. How On-Site Concrete Manufacturing Services Improve Construction Efficiency" required>
+              </div>
+
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="editSlug">URL Slug (Clean URL) *</label>
+                  <input type="text" id="editSlug" class="cms-input" placeholder="e.g. on-site-concrete-manufacturing-services-india">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="editReadTime">Estimated Reading Time</label>
+                  <input type="text" id="editReadTime" class="cms-input" value="5 min read">
+                </div>
+              </div>
+
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="editCategory">Card Category Tag</label>
+                  <input type="text" id="editCategory" class="cms-input" placeholder="e.g. ON-SITE MANUFACTURING">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="editCategoryPill">Article Top Pill Badge</label>
+                  <input type="text" id="editCategoryPill" class="cms-input" placeholder="e.g. ON-SITE CONCRETE MANUFACTURING & SITE SUPPORT">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="editSubtitle">Lead Subtitle (Below H1)</label>
+                <textarea id="editSubtitle" class="cms-textarea" style="min-height:66px;" placeholder="1-2 sentence summary shown below the H1 heading..."></textarea>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="editIntroHtml">
+                  <span>Introduction Content (HTML or Plain Paragraphs)</span>
+                </label>
+                <div class="format-toolbar">
+                  <button type="button" class="fmt-btn" onclick="insertTag('editIntroHtml','<p>','</p>')">&lt;p&gt; Paragraph</button>
+                  <button type="button" class="fmt-btn" onclick="insertTag('editIntroHtml','<strong>','</strong>')">Bold</button>
+                  <button type="button" class="fmt-btn" onclick="insertLink('editIntroHtml')">Insert Link</button>
+                  <button type="button" class="fmt-btn" onclick="autoWrapParagraphs('editIntroHtml')">Auto-Format Plain Text &rarr; HTML</button>
+                </div>
+                <textarea id="editIntroHtml" class="cms-textarea" style="min-height:140px;" placeholder="Paste introduction paragraphs here..."></textarea>
+              </div>
+            </div>
+
+            <!-- 2. ARTICLE SECTIONS (H2 + BODY + AUTO TOC) -->
+            <div class="form-section">
+              <div class="form-section-title">
+                <span>2. Article H2 Sections &amp; Auto-TOC</span>
+                <button type="button" id="addSectionBtn" class="cms-btn cms-btn-secondary" style="padding:6px 12px;font-size:12px;">+ Add H2 Section</button>
+              </div>
+              <p class="form-section-desc">Each section automatically creates an H2 block in the article and a scroll-spy link in the "On This Page" sticky sidebar.</p>
+              <div id="sectionsContainer"></div>
+            </div>
+
+            <!-- 3. CONCLUSION & CTA BOX -->
+            <div class="form-section">
+              <div class="form-section-title">3. Conclusion &amp; Dark CTA Box</div>
+              <p class="form-section-desc">Displayed at the bottom of the article with Contact Us and phone buttons.</p>
+              <div class="field-group">
+                <label class="field-label" for="editCtaTitle">Conclusion Heading (H2)</label>
+                <input type="text" id="editCtaTitle" class="cms-input" value="Conclusion – Improve Construction Efficiency with MLR INFRA">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="editCtaHtml">Conclusion Body Content</label>
+                <div class="format-toolbar">
+                  <button type="button" class="fmt-btn" onclick="insertTag('editCtaHtml','<p>','</p>')">&lt;p&gt; Paragraph</button>
+                  <button type="button" class="fmt-btn" onclick="insertLink('editCtaHtml')">Insert Link</button>
+                  <button type="button" class="fmt-btn" onclick="autoWrapParagraphs('editCtaHtml')">Auto-Format Plain Text</button>
+                </div>
+                <textarea id="editCtaHtml" class="cms-textarea" style="min-height:110px;"></textarea>
+              </div>
+            </div>
+
+            <!-- 4. AEO / FAQ BUILDER (VISIBLE ACCORDION + JSON-LD FAQ SCHEMA) -->
+            <div class="form-section">
+              <div class="form-section-title">
+                <span>4. AEO Frequently Asked Questions (FAQs + JSON-LD Schema)</span>
+                <button type="button" id="addFaqBtn" class="cms-btn cms-btn-secondary" style="padding:6px 12px;font-size:12px;">+ Add FAQ Item</button>
+              </div>
+              <p class="form-section-desc">Every FAQ added here is automatically rendered in the bottom FAQ accordion AND injected into the Google `FAQPage` JSON-LD Schema.</p>
+              <div id="faqsContainer"></div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: SEO META TAGS, COVER IMAGE, STATS & LIVE SCHEMA PREVIEW -->
+          <div>
+            <!-- SEO META STUDIO -->
+            <div class="form-section">
+              <div class="form-section-title">SEO Meta Tags &amp; Google SERP Preview</div>
+              <p class="form-section-desc">Configure `<title>`, `<meta name="description">`, Focus Keywords, and Blog Hub card excerpt.</p>
+
+              <div class="field-group">
+                <label class="field-label" for="editMetaTitle">
+                  <span>Meta Title *</span>
+                  <span class="char-count" id="metaTitleCount">0 / 60</span>
+                </label>
+                <input type="text" id="editMetaTitle" class="cms-input" placeholder="e.g. On-Site Concrete Manufacturing Services in India | MLR">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="editMetaDesc">
+                  <span>Meta Description *</span>
+                  <span class="char-count" id="metaDescCount">0 / 160</span>
+                </label>
+                <textarea id="editMetaDesc" class="cms-textarea" style="min-height:80px;" placeholder="150-160 character SEO meta description..."></textarea>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="editKeywords">Focus Keywords (Comma-Separated for Article Schema)</label>
+                <textarea id="editKeywords" class="cms-textarea" style="min-height:68px;" placeholder="On-Site Concrete Manufacturing Services in India, Concrete Manufacturing Setup at Project Site"></textarea>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="editExcerpt">Blog Hub Card Excerpt</label>
+                <textarea id="editExcerpt" class="cms-textarea" style="min-height:70px;" placeholder="Short summary displayed on blog.html card..."></textarea>
+              </div>
+
+              <!-- Live SERP Preview -->
+              <div class="field-label" style="margin-top:10px;">Live Google Search Preview</div>
+              <div class="serp-preview-box">
+                <div class="serp-url" id="serpUrl">https://mlrinfra.com/your-url-slug/</div>
+                <div class="serp-title" id="serpTitle">Article Meta Title | MLR Infra</div>
+                <div class="serp-desc" id="serpDesc">Your meta description will appear here in Google search results...</div>
+              </div>
+            </div>
+
+            <!-- FEATURED COVER IMAGE -->
+            <div class="form-section">
+              <div class="form-section-title">Featured Cover Image &amp; Alt Tag</div>
+              <p class="form-section-desc">Upload a new full-bleed landscape photo (16:9) or choose an existing asset path.</p>
+
+              <div class="field-group">
+                <label class="field-label" for="editImage">Image Path (`assets/...`)</label>
+                <input type="text" id="editImage" class="cms-input" value="assets/on-site-concrete-manufacturing.jpg">
+                <div class="img-upload-box">
+                  <img id="editImagePreview" src="assets/on-site-concrete-manufacturing.jpg" alt="Preview" class="img-preview-thumb">
+                  <div>
+                    <label class="cms-btn cms-btn-secondary" style="padding:6px 12px;font-size:12px;display:inline-block;">
+                      Upload Image File
+                      <input type="file" id="imageFileInput" accept="image/*" style="display:none;">
+                    </label>
+                    <div style="font-size:11.5px;color:var(--muted);margin-top:6px;">Uploads directly into `assets/` folder</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="editImageAlt">Image SEO Alt Text *</label>
+                <input type="text" id="editImageAlt" class="cms-input" placeholder="e.g. On-Site Concrete Manufacturing Services in India – MLR INFRA">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="editImageCaption">Hero Image Caption</label>
+                <input type="text" id="editImageCaption" class="cms-input" placeholder="Caption shown under the hero image...">
+              </div>
+            </div>
+
+            <!-- PUBLISHING METADATA -->
+            <div class="form-section">
+              <div class="form-section-title">Publishing &amp; Author Metadata</div>
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="editPublishDate">Publish Date</label>
+                  <input type="date" id="editPublishDate" class="cms-input">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="editAuthorName">Author Name</label>
+                  <input type="text" id="editAuthorName" class="cms-input" value="MLR INFRA">
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="editAuthorRole">Author Subtitle / Location</label>
+                <input type="text" id="editAuthorRole" class="cms-input" value="On-Site Concrete Manufacturing • India">
+              </div>
+            </div>
+
+            <!-- 4-CARD KEY HIGHLIGHTS STRIP -->
+            <div class="form-section">
+              <div class="form-section-title">4-Card Key Highlights Strip</div>
+              <p class="form-section-desc">4 quick highlight badges shown below the introduction.</p>
+              <div id="statsContainer"></div>
+            </div>
+
+            <!-- LIVE JSON-LD SCHEMA PREVIEW -->
+            <div class="form-section">
+              <div class="form-section-title">Auto-Generated Article &amp; FAQ Schema Code</div>
+              <p class="form-section-desc">This exact JSON-LD is automatically embedded into the `<head>` of the generated article page.</p>
+              <pre class="schema-pre" id="schemaPreviewBox"></pre>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <div id="cmsToast" class="cms-toast"></div>
+
+  <script>
+    const API_URL = 'cms_api.php';
+    let cmsToken = localStorage.getItem('mlr_cms_token') || '';
+    let allBlogs = [];
+
+    function showToast(msg) {
+      const t = document.getElementById('cmsToast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3500);
+    }
+
+    function slugifyText(text) {
+      return String(text || '')
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    async function apiCall(action, payload = {}) {
+      const res = await fetch(`${API_URL}?action=${encodeURIComponent(action)}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CMS-Token': cmsToken
+        },
+        body: JSON.stringify({ action, token: cmsToken, ...payload })
+      });
+      return res.json();
+    }
+
+    // AUTHENTICATION & INIT
+    async function initCMS() {
+      const res = await fetch(`${API_URL}?action=list`);
+      const data = await res.json();
+      allBlogs = Array.isArray(data.blogs) ? data.blogs : [];
+
+      if (!cmsToken) {
+        document.getElementById('loginView').style.display = 'block';
+        document.getElementById('cmsMainView').style.display = 'none';
+        document.getElementById('logoutBtn').style.display = 'none';
+      } else {
+        document.getElementById('loginView').style.display = 'none';
+        document.getElementById('cmsMainView').style.display = 'block';
+        document.getElementById('logoutBtn').style.display = 'inline-flex';
+        renderBlogList();
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      const errEl = document.getElementById('loginError');
+      errEl.style.display = 'none';
+
+      const data = await apiCall('login', { email, password });
+      if (data.success && data.token) {
+        cmsToken = data.token;
+        localStorage.setItem('mlr_cms_token', cmsToken);
+        initCMS();
+        showToast('Signed in to MLR Blog CMS');
+      } else {
+        errEl.textContent = data.message || 'Login failed';
+        errEl.style.display = 'block';
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      cmsToken = '';
+      localStorage.removeItem('mlr_cms_token');
+      initCMS();
+    });
+
+    function renderBlogList() {
+      document.getElementById('kpiTotal').textContent = allBlogs.length;
+      document.getElementById('kpiPublished').textContent = allBlogs.filter(b => (b.status || 'published') === 'published').length;
+
+      const tbody = document.getElementById('blogTableBody');
+      tbody.innerHTML = '';
+
+      allBlogs.forEach(blog => {
+        const tr = document.createElement('tr');
+        const status = blog.status || 'published';
+        const faqCount = Array.isArray(blog.faqs) ? blog.faqs.length : 0;
+        tr.innerHTML = `
+          <td><img src="${blog.featuredImage || 'assets/on-site-concrete-manufacturing.jpg'}" class="blog-row-thumb" alt=""></td>
+          <td>
+            <div class="blog-row-title">${blog.title || 'Untitled'}</div>
+            <div class="blog-row-slug">/${blog.slug}/</div>
+          </td>
+          <td><span style="font-family:var(--font-mono);font-size:11.5px;font-weight:600;">${blog.category || 'INSIGHTS'}</span></td>
+          <td>${blog.displayDate || blog.publishDate || ''}</td>
+          <td>${faqCount} FAQs</td>
+          <td><span class="status-pill ${status}">${status}</span></td>
+          <td>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="cms-btn cms-btn-secondary" style="padding:6px 12px;font-size:12px;" onclick="openEditor('${blog.id}')">Edit</button>
+              <a href="${blog.slug}.html" target="_blank" class="cms-btn cms-btn-secondary" style="padding:6px 12px;font-size:12px;">View &nearr;</a>
+              <button type="button" class="cms-btn cms-btn-danger" style="padding:6px 12px;font-size:12px;" onclick="deleteBlog('${blog.id}')">Delete</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // DYNAMIC REPEATERS (Sections, FAQs, Stats)
+    function createSectionCard(sec = {}, index = 0) {
+      const div = document.createElement('div');
+      div.className = 'repeater-card section-item';
+      div.innerHTML = `
+        <div class="repeater-head">
+          <span class="repeater-num">H2 Section #${index + 1}</span>
+          <button type="button" class="cms-btn cms-btn-danger" style="padding:3px 9px;font-size:11px;" onclick="this.closest('.section-item').remove();updateSchemaPreview();">Remove</button>
+        </div>
+        <div class="field-row-2">
+          <div class="field-group">
+            <label class="field-label">Section H2 Heading *</label>
+            <input type="text" class="cms-input sec-heading" value="${(sec.heading || '').replace(/"/g, '&quot;')}" placeholder="e.g. 1. How On-Site Concrete Manufacturing Reduces Construction Delays">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Sidebar TOC Short Label</label>
+            <input type="text" class="cms-input sec-toc" value="${(sec.tocTitle || '').replace(/"/g, '&quot;')}" placeholder="e.g. 1. Reducing Construction Delays">
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label">Section Body Content (HTML or Plain Text)</label>
+          <div class="format-toolbar">
+            <button type="button" class="fmt-btn" onclick="wrapSectionText(this,'<p>','</p>')">&lt;p&gt; Paragraph</button>
+            <button type="button" class="fmt-btn" onclick="wrapSectionList(this)">&lt;ul&gt; Bullet List</button>
+            <button type="button" class="fmt-btn" onclick="wrapSectionText(this,'<strong>','</strong>')">Bold</button>
+            <button type="button" class="fmt-btn" onclick="autoFormatSectionTextarea(this)">Auto-Format Plain Text &rarr; HTML</button>
+          </div>
+          <textarea class="cms-textarea sec-body" style="min-height:130px;" placeholder="Enter paragraphs and bullet points...">${sec.bodyHtml || ''}</textarea>
+        </div>
+      `;
+      return div;
+    }
+
+    function createFaqCard(faq = {}, index = 0) {
+      const div = document.createElement('div');
+      div.className = 'repeater-card faq-item';
+      div.innerHTML = `
+        <div class="repeater-head">
+          <span class="repeater-num">FAQ Question #${index + 1}</span>
+          <button type="button" class="cms-btn cms-btn-danger" style="padding:3px 9px;font-size:11px;" onclick="this.closest('.faq-item').remove();updateSchemaPreview();">Remove</button>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Question *</label>
+          <input type="text" class="cms-input faq-q" value="${(faq.question || '').replace(/"/g, '&quot;')}" placeholder="e.g. What are on-site concrete manufacturing services?" oninput="updateSchemaPreview()">
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label">Accepted Answer *</label>
+          <textarea class="cms-textarea faq-a" style="min-height:70px;" placeholder="Enter concise, direct AEO answer..." oninput="updateSchemaPreview()">${faq.answer || ''}</textarea>
+        </div>
+      `;
+      return div;
+    }
+
+    function renderStatsInputs(stats = []) {
+      const defaults = [
+        { value: 'On-Site', label: 'DIRECT SITE PRODUCTION' },
+        { value: 'Machinery', label: 'EQUIPMENT & OPERATORS' },
+        { value: 'Manpower', label: 'SKILLED LABOUR SUPPLY' },
+        { value: 'Pan-India', label: 'HYDERABAD & ACROSS INDIA' }
+      ];
+      const container = document.getElementById('statsContainer');
+      container.innerHTML = '';
+      for (let i = 0; i < 4; i++) {
+        const st = stats[i] || defaults[i];
+        const row = document.createElement('div');
+        row.className = 'field-row-2 stat-item';
+        row.style.marginBottom = '8px';
+        row.innerHTML = `
+          <input type="text" class="cms-input stat-val" value="${(st.value || '').replace(/"/g, '&quot;')}" placeholder="Badge Title (e.g. On-Site)">
+          <input type="text" class="cms-input stat-lbl" value="${(st.label || '').replace(/"/g, '&quot;')}" placeholder="Sub-label (e.g. DIRECT PRODUCTION)">
+        `;
+        container.appendChild(row);
+      }
+    }
+
+    // TEXT FORMATTING HELPERS FOR MARKETING TEAM
+    function insertTag(textareaId, openTag, closeTag) {
+      const ta = document.getElementById(textareaId);
+      const start = ta.selectionStart, end = ta.selectionEnd;
+      const selected = ta.value.substring(start, end) || 'Text here';
+      ta.value = ta.value.substring(0, start) + openTag + selected + closeTag + ta.value.substring(end);
+    }
+
+    function insertLink(textareaId) {
+      const url = prompt('Enter destination URL (e.g. https://mlrinfra.com/ or index.html#contact):', 'https://mlrinfra.com/');
+      if (!url) return;
+      insertTag(textareaId, `<a href="${url}" class="blog-inline-link">`, '</a>');
+    }
+
+    function convertPlainToHtml(raw) {
+      const lines = String(raw || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length === 0) return '';
+      return lines.map(line => {
+        if (line.startsWith('<p') || line.startsWith('<ul') || line.startsWith('<ol') || line.startsWith('<li')) return line;
+        return `<p>${line}</p>`;
+      }).join('\n');
+    }
+
+    function autoWrapParagraphs(textareaId) {
+      const ta = document.getElementById(textareaId);
+      ta.value = convertPlainToHtml(ta.value);
+    }
+
+    function wrapSectionText(btn, openTag, closeTag) {
+      const ta = btn.closest('.field-group').querySelector('textarea');
+      const start = ta.selectionStart, end = ta.selectionEnd;
+      const selected = ta.value.substring(start, end) || 'Text';
+      ta.value = ta.value.substring(0, start) + openTag + selected + closeTag + ta.value.substring(end);
+    }
+
+    function wrapSectionList(btn) {
+      const ta = btn.closest('.field-group').querySelector('textarea');
+      const start = ta.selectionStart, end = ta.selectionEnd;
+      const selected = ta.value.substring(start, end) || 'Item 1\nItem 2';
+      const items = selected.split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(s => `  <li>${s.replace(/^[-•*]\s*/, '')}</li>`).join('\n');
+      ta.value = ta.value.substring(0, start) + `<ul class="blog-applications-list">\n${items}\n</ul>` + ta.value.substring(end);
+    }
+
+    function autoFormatSectionTextarea(btn) {
+      const ta = btn.closest('.field-group').querySelector('textarea');
+      ta.value = convertPlainToHtml(ta.value);
+    }
+
+    // OPEN EDITOR (NEW OR EXISTING)
+    window.openEditor = function(blogId = null) {
+      document.getElementById('blogListView').style.display = 'none';
+      document.getElementById('blogEditorView').style.display = 'block';
+
+      const blog = blogId ? allBlogs.find(b => b.id === blogId) : null;
+      const today = new Date().toISOString().slice(0, 10);
+
+      document.getElementById('editId').value = blog ? blog.id : '';
+      document.getElementById('editTitle').value = blog ? blog.title : '';
+      document.getElementById('editSlug').value = blog ? blog.slug : '';
+      document.getElementById('editReadTime').value = blog ? (blog.readTime || '5 min read') : '5 min read';
+      document.getElementById('editCategory').value = blog ? (blog.category || 'ON-SITE MANUFACTURING') : 'ON-SITE MANUFACTURING';
+      document.getElementById('editCategoryPill').value = blog ? (blog.categoryPill || 'ON-SITE CONCRETE MANUFACTURING & SITE SUPPORT') : 'ON-SITE CONCRETE MANUFACTURING & SITE SUPPORT';
+      document.getElementById('editSubtitle').value = blog ? (blog.subtitle || '') : '';
+      document.getElementById('editIntroHtml').value = blog ? (blog.introHtml || '') : '';
+      document.getElementById('editCtaTitle').value = blog ? (blog.ctaTitle || 'Conclusion – Improve Construction Efficiency with MLR INFRA') : 'Conclusion – Improve Construction Efficiency with MLR INFRA';
+      document.getElementById('editCtaHtml').value = blog ? (blog.ctaHtml || '<p><a href="index.html#contact">Contact Us</a> to discuss your project requirements and explore how MLR INFRA can support your construction operations.</p>') : '<p><a href="index.html#contact">Contact Us</a> to discuss your project requirements and explore how MLR INFRA can support your construction operations.</p>';
+
+      document.getElementById('editMetaTitle').value = blog ? (blog.metaTitle || '') : '';
+      document.getElementById('editMetaDesc').value = blog ? (blog.metaDescription || '') : '';
+      document.getElementById('editKeywords').value = blog && Array.isArray(blog.keywords) ? blog.keywords.join(', ') : '';
+      document.getElementById('editExcerpt').value = blog ? (blog.excerpt || '') : '';
+
+      const imgPath = blog ? (blog.featuredImage || 'assets/on-site-concrete-manufacturing.jpg') : 'assets/on-site-concrete-manufacturing.jpg';
+      document.getElementById('editImage').value = imgPath;
+      document.getElementById('editImagePreview').src = imgPath;
+      document.getElementById('editImageAlt').value = blog ? (blog.featuredImageAlt || '') : '';
+      document.getElementById('editImageCaption').value = blog ? (blog.featuredImageCaption || '') : '';
+
+      document.getElementById('editPublishDate').value = blog ? (blog.publishDate || today) : today;
+      document.getElementById('editAuthorName').value = blog ? (blog.authorName || 'MLR INFRA') : 'MLR INFRA';
+      document.getElementById('editAuthorRole').value = blog ? (blog.authorRole || 'On-Site Concrete Manufacturing • India') : 'On-Site Concrete Manufacturing • India';
+
+      const secContainer = document.getElementById('sectionsContainer');
+      secContainer.innerHTML = '';
+      const sections = blog && Array.isArray(blog.sections) && blog.sections.length > 0
+        ? blog.sections
+        : [{ heading: '', tocTitle: '', bodyHtml: '' }];
+      sections.forEach((s, i) => secContainer.appendChild(createSectionCard(s, i)));
+
+      const faqContainer = document.getElementById('faqsContainer');
+      faqContainer.innerHTML = '';
+      const faqs = blog && Array.isArray(blog.faqs) && blog.faqs.length > 0
+        ? blog.faqs
+        : [{ question: '', answer: '' }];
+      faqs.forEach((f, i) => faqContainer.appendChild(createFaqCard(f, i)));
+
+      renderStatsInputs(blog ? blog.stats : []);
+      updateSerpAndCounts();
+      updateSchemaPreview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    document.getElementById('newBlogBtn').addEventListener('click', () => openEditor(null));
+    document.getElementById('backToListBtn').addEventListener('click', () => {
+      document.getElementById('blogEditorView').style.display = 'none';
+      document.getElementById('blogListView').style.display = 'block';
+    });
+
+    document.getElementById('addSectionBtn').addEventListener('click', () => {
+      const container = document.getElementById('sectionsContainer');
+      container.appendChild(createSectionCard({}, container.children.length));
+    });
+
+    document.getElementById('addFaqBtn').addEventListener('click', () => {
+      const container = document.getElementById('faqsContainer');
+      container.appendChild(createFaqCard({}, container.children.length));
+    });
+
+    // AUTO-SLUG & SERP PREVIEW
+    document.getElementById('editTitle').addEventListener('input', (e) => {
+      const slugField = document.getElementById('editSlug');
+      if (!document.getElementById('editId').value) {
+        slugField.value = slugifyText(e.target.value);
+      }
+      updateSerpAndCounts();
+      updateSchemaPreview();
+    });
+
+    ['editSlug', 'editMetaTitle', 'editMetaDesc', 'editKeywords', 'editPublishDate', 'editAuthorName'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        updateSerpAndCounts();
+        updateSchemaPreview();
+      });
+    });
+
+    document.getElementById('editImage').addEventListener('input', (e) => {
+      document.getElementById('editImagePreview').src = e.target.value;
+    });
+
+    // IMAGE UPLOAD HANDLER
+    document.getElementById('imageFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const res = await apiCall('upload_image', {
+          fileName: file.name,
+          dataUrl: reader.result
+        });
+        if (res.success && res.path) {
+          document.getElementById('editImage').value = res.path;
+          document.getElementById('editImagePreview').src = res.path;
+          showToast('Image uploaded to ' + res.path);
+        } else {
+          alert(res.message || 'Image upload failed');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function updateSerpAndCounts() {
+      const title = document.getElementById('editMetaTitle').value || document.getElementById('editTitle').value || 'Article Meta Title | MLR Infra';
+      const desc = document.getElementById('editMetaDesc').value || document.getElementById('editSubtitle').value || 'Meta description preview...';
+      const slug = slugifyText(document.getElementById('editSlug').value || document.getElementById('editTitle').value || 'your-url-slug');
+
+      document.getElementById('metaTitleCount').textContent = `${title.length} / 60`;
+      document.getElementById('metaDescCount').textContent = `${desc.length} / 160`;
+
+      document.getElementById('serpUrl').textContent = `https://mlrinfra.com/${slug}/`;
+      document.getElementById('serpTitle').textContent = title;
+      document.getElementById('serpDesc').textContent = desc;
+    }
+
+    function collectBlogFormData(status = 'published') {
+      const title = document.getElementById('editTitle').value.trim();
+      const slug = slugifyText(document.getElementById('editSlug').value || title);
+      const keywords = document.getElementById('editKeywords').value
+        .split(',')
+        .map(k => k.trim())
+        .filter(Boolean);
+
+      const sections = Array.from(document.querySelectorAll('.section-item')).map((el, i) => {
+        const heading = el.querySelector('.sec-heading').value.trim();
+        const tocTitle = el.querySelector('.sec-toc').value.trim() || heading;
+        let bodyHtml = el.querySelector('.sec-body').value.trim();
+        if (bodyHtml && !bodyHtml.includes('<p>') && !bodyHtml.includes('<ul')) {
+          bodyHtml = convertPlainToHtml(bodyHtml);
+        }
+        return {
+          id: slugifyText(tocTitle || `section-${i + 1}`),
+          heading,
+          tocTitle,
+          bodyHtml
+        };
+      }).filter(s => s.heading);
+
+      const faqs = Array.from(document.querySelectorAll('.faq-item')).map(el => ({
+        question: el.querySelector('.faq-q').value.trim(),
+        answer: el.querySelector('.faq-a').value.trim()
+      })).filter(f => f.question);
+
+      const stats = Array.from(document.querySelectorAll('.stat-item')).map(el => ({
+        value: el.querySelector('.stat-val').value.trim(),
+        label: el.querySelector('.stat-lbl').value.trim()
+      })).filter(s => s.value);
+
+      let introHtml = document.getElementById('editIntroHtml').value.trim();
+      if (introHtml && !introHtml.includes('<p')) {
+        introHtml = convertPlainToHtml(introHtml);
+      }
+
+      let ctaHtml = document.getElementById('editCtaHtml').value.trim();
+      if (ctaHtml && !ctaHtml.includes('<p')) {
+        ctaHtml = convertPlainToHtml(ctaHtml);
+      }
+
+      const publishDate = document.getElementById('editPublishDate').value || new Date().toISOString().slice(0, 10);
+
+      return {
+        id: document.getElementById('editId').value || ('blog-' + Date.now()),
+        slug,
+        title,
+        subtitle: document.getElementById('editSubtitle').value.trim() || document.getElementById('editMetaDesc').value.trim(),
+        metaTitle: document.getElementById('editMetaTitle').value.trim() || `${title} | MLR`,
+        metaDescription: document.getElementById('editMetaDesc').value.trim(),
+        category: document.getElementById('editCategory').value.trim() || 'ON-SITE MANUFACTURING',
+        categoryPill: document.getElementById('editCategoryPill').value.trim() || 'ON-SITE CONCRETE MANUFACTURING & SITE SUPPORT',
+        readTime: document.getElementById('editReadTime').value.trim() || '5 min read',
+        publishDate,
+        authorName: document.getElementById('editAuthorName').value.trim() || 'MLR INFRA',
+        authorRole: document.getElementById('editAuthorRole').value.trim() || 'On-Site Concrete Manufacturing • India',
+        featuredImage: document.getElementById('editImage').value.trim() || 'assets/on-site-concrete-manufacturing.jpg',
+        featuredImageAlt: document.getElementById('editImageAlt').value.trim() || title,
+        featuredImageCaption: document.getElementById('editImageCaption').value.trim() || document.getElementById('editMetaDesc').value.trim(),
+        excerpt: document.getElementById('editExcerpt').value.trim() || document.getElementById('editMetaDesc').value.trim(),
+        keywords,
+        stats,
+        introHtml,
+        sections,
+        ctaTitle: document.getElementById('editCtaTitle').value.trim(),
+        ctaHtml,
+        faqs,
+        status
+      };
+    }
+
+    function updateSchemaPreview() {
+      const b = collectBlogFormData('published');
+      const articleSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: b.title || 'Article Headline',
+        description: b.metaDescription,
+        keywords: b.keywords,
+        author: { '@type': 'Organization', name: b.authorName },
+        publisher: { '@type': 'Organization', name: b.authorName, url: 'https://mlrinfra.com/' },
+        mainEntityOfPage: { '@type': 'WebPage', '@id': `https://mlrinfra.com/${b.slug}/` },
+        datePublished: b.publishDate,
+        dateModified: b.publishDate
+      };
+      const faqSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: b.faqs.map(f => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer }
+        }))
+      };
+      document.getElementById('schemaPreviewBox').textContent =
+        JSON.stringify(articleSchema, null, 2) + '\n\n' + JSON.stringify(faqSchema, null, 2);
+    }
+
+    async function saveBlog(status) {
+      const blog = collectBlogFormData(status);
+      if (!blog.title) {
+        alert('Please enter an H1 Article Title.');
+        return;
+      }
+      const res = await apiCall('save', { blog });
+      if (res.success) {
+        allBlogs = res.blogs || allBlogs;
+        renderBlogList();
+        showToast(status === 'published' ? `Published! Generated /${blog.slug}.html & updated blog.html` : 'Draft saved!');
+        document.getElementById('blogEditorView').style.display = 'none';
+        document.getElementById('blogListView').style.display = 'block';
+      } else {
+        alert(res.message || 'Failed to save blog');
+      }
+    }
+
+    document.getElementById('publishBlogBtn').addEventListener('click', () => saveBlog('published'));
+    document.getElementById('saveDraftBtn').addEventListener('click', () => saveBlog('draft'));
+
+    window.deleteBlog = async function(id) {
+      if (!confirm('Are you sure you want to delete this blog post?')) return;
+      const res = await apiCall('delete', { id });
+      if (res.success) {
+        allBlogs = res.blogs || [];
+        renderBlogList();
+        showToast('Blog deleted & site rebuilt.');
+      } else {
+        alert(res.message || 'Delete failed');
+      }
+    };
+
+    initCMS();
+  </script>
+</body>
+
+</html>

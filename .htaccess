@@ -2,8 +2,9 @@
   RewriteEngine On
   RewriteBase /
 
-  # Blog routes
+  # Blog & Admin routes
   RewriteRule ^blog/?$ blog.html [L]
+  RewriteRule ^admin/?$ admin.html [L]
   RewriteRule ^reliable-concrete-paver-blocks-supplier-hyderabad/?$ reliable-concrete-paver-blocks-supplier-hyderabad.html [L]
   RewriteRule ^on-site-concrete-manufacturing-services-india/?$ on-site-concrete-manufacturing-services-india.html [L]
 

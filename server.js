@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 const querystring = require('querystring');
+const cmsGen = require('./cms_generator');
 
 const PORT = 3030;
 const ROOT = __dirname;
@@ -124,9 +125,157 @@ const requestHandler = (req, res) => {
     res.writeHead(204, {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type'
+      'Access-Control-Allow-Headers': 'Content-Type, X-CMS-Token'
     });
     res.end();
+    return;
+  }
+
+  // Blog CMS API endpoint (/cms_api.php and /api/cms)
+  if (decodedPath === '/cms_api.php' || decodedPath === '/api/cms') {
+    const dataFile = path.join(ROOT, 'data', 'blogs.json');
+    const loadBlogs = () => {
+      try {
+        if (!fs.existsSync(dataFile)) return [];
+        return JSON.parse(fs.readFileSync(dataFile, 'utf8'));
+      } catch (_) {
+        return [];
+      }
+    };
+    const saveBlogs = (blogs) => {
+      const dir = path.dirname(dataFile);
+      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(dataFile, JSON.stringify(blogs, null, 2), 'utf8');
+    };
+
+    const urlQuery = querystring.parse(req.url.split('?')[1] || '');
+
+    if (req.method === 'GET' && (urlQuery.action === 'list' || !urlQuery.action)) {
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+      res.end(JSON.stringify({ success: true, blogs: loadBlogs() }));
+      return;
+    }
+
+    let body = '';
+    req.on('data', chunk => {
+      body += chunk;
+      if (body.length > 15e6) req.destroy();
+    });
+    req.on('end', () => {
+      let payload = {};
+      try {
+        payload = JSON.parse(body || '{}');
+      } catch (_) {
+        payload = {};
+      }
+      const action = urlQuery.action || payload.action || '';
+
+      if (action === 'login') {
+        const email = String(payload.email || '').trim();
+        const password = String(payload.password || '').trim();
+        if (email.toLowerCase() === cmsGen.CMS_ADMIN_EMAIL.toLowerCase() && password === cmsGen.CMS_ADMIN_PASS) {
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+          res.end(JSON.stringify({
+            success: true,
+            token: cmsGen.getExpectedToken(),
+            user: { email: cmsGen.CMS_ADMIN_EMAIL, role: 'Digital Marketing & Content Admin' }
+          }));
+        } else {
+          res.writeHead(401, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+          res.end(JSON.stringify({ success: false, message: 'Invalid email or password.' }));
+        }
+        return;
+      }
+
+      if (action === 'list') {
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        res.end(JSON.stringify({ success: true, blogs: loadBlogs() }));
+        return;
+      }
+
+      const token = req.headers['x-cms-token'] || payload.token || urlQuery.token || '';
+      if (token !== cmsGen.getExpectedToken()) {
+        res.writeHead(401, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        res.end(JSON.stringify({ success: false, message: 'Unauthorized. Please log in to the CMS dashboard.' }));
+        return;
+      }
+
+      if (action === 'upload_image') {
+        const safeName = String(payload.fileName || `blog-${Date.now()}.jpg`).replace(/[^a-zA-Z0-9._-]/g, '-');
+        const match = String(payload.dataUrl || '').match(/^data:image\/(\w+);base64,(.+)$/);
+        if (!match) {
+          res.writeHead(400, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+          res.end(JSON.stringify({ success: false, message: 'Invalid image data' }));
+          return;
+        }
+        const relPath = `assets/${safeName}`;
+        fs.writeFileSync(path.join(ROOT, relPath), Buffer.from(match[2], 'base64'));
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        res.end(JSON.stringify({ success: true, path: relPath }));
+        return;
+      }
+
+      if (action === 'save') {
+        const blogInput = payload.blog || {};
+        if (!blogInput.title) {
+          res.writeHead(422, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+          res.end(JSON.stringify({ success: false, message: 'Blog title is required.' }));
+          return;
+        }
+        const blogs = loadBlogs();
+        const slug = cmsGen.slugify(blogInput.slug || blogInput.title);
+        blogInput.slug = slug;
+        if (!blogInput.id) blogInput.id = 'blog-' + Date.now();
+        if (!blogInput.publishDate) blogInput.publishDate = new Date().toISOString().slice(0, 10);
+        if (!blogInput.displayDate) blogInput.displayDate = cmsGen.formatDisplayDate(blogInput.publishDate);
+
+        const idx = blogs.findIndex(b => b.id === blogInput.id || b.slug === slug);
+        if (idx >= 0) blogs[idx] = blogInput;
+        else blogs.unshift(blogInput);
+
+        saveBlogs(blogs);
+        cmsGen.rebuildAllStaticFiles(ROOT, blogs);
+
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        res.end(JSON.stringify({
+          success: true,
+          message: 'Blog saved and static SEO files generated!',
+          blog: blogInput,
+          url: `${slug}.html`,
+          blogs
+        }));
+        return;
+      }
+
+      if (action === 'delete') {
+        const id = payload.id || '';
+        const blogs = loadBlogs();
+        let deletedSlug = '';
+        const filtered = blogs.filter(b => {
+          if (b.id === id || b.slug === id) {
+            deletedSlug = b.slug;
+            return false;
+          }
+          return true;
+        });
+        saveBlogs(filtered);
+        if (deletedSlug && fs.existsSync(path.join(ROOT, `${deletedSlug}.html`))) {
+          try { fs.unlinkSync(path.join(ROOT, `${deletedSlug}.html`)); } catch (_) {}
+        }
+        cmsGen.rebuildAllStaticFiles(ROOT, filtered);
+
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        res.end(JSON.stringify({
+          success: true,
+          message: 'Blog deleted and site rebuilt.',
+          blogs: filtered
+        }));
+        return;
+      }
+
+      res.writeHead(400, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+      res.end(JSON.stringify({ success: false, message: 'Unknown CMS action' }));
+    });
     return;
   }
 
@@ -278,16 +427,10 @@ const requestHandler = (req, res) => {
     reqPath = '/index.html';
   } else if (reqPath === '/blog' || reqPath === '/blog/') {
     reqPath = '/blog.html';
-  } else if (
-    reqPath === '/reliable-concrete-paver-blocks-supplier-hyderabad' ||
-    reqPath === '/reliable-concrete-paver-blocks-supplier-hyderabad/'
-  ) {
-    reqPath = '/reliable-concrete-paver-blocks-supplier-hyderabad.html';
-  } else if (
-    reqPath === '/on-site-concrete-manufacturing-services-india' ||
-    reqPath === '/on-site-concrete-manufacturing-services-india/'
-  ) {
-    reqPath = '/on-site-concrete-manufacturing-services-india.html';
+  } else if (reqPath === '/admin' || reqPath === '/admin/') {
+    reqPath = '/admin.html';
+  } else if (trimmedRoute && fs.existsSync(path.join(ROOT, `${trimmedRoute.replace(/^\/+/, '')}.html`))) {
+    reqPath = `${trimmedRoute}.html`;
   }
 
   const safePath = path.normalize(reqPath).replace(/^(\.\.[\/\\])+/, '');
