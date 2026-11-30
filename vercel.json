@@ -1,0 +1,16 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/blog", "destination": "/blog.html" },
+    { "source": "/reliable-concrete-paver-blocks-supplier-hyderabad", "destination": "/reliable-concrete-paver-blocks-supplier-hyderabad.html" },
+    { "source": "/on-site-concrete-manufacturing-services-india", "destination": "/on-site-concrete-manufacturing-services-india.html" },
+    { "source": "/on-site-concrete-manufacturing-services-in-india", "destination": "/index.html" },
+    { "source": "/construction-materials-and-services-in-hyderabad", "destination": "/index.html" },
+    { "source": "/construction-material-supply-projects-telangana", "destination": "/index.html" },
+    { "source": "/on-site-concrete-manufacturing-process", "destination": "/index.html" },
+    { "source": "/small-quantity-concrete-products-supply", "destination": "/index.html" },
+    { "source": "/contact-concrete-products-manufacturer-hyderabad", "destination": "/index.html" }
+  ]
+}
