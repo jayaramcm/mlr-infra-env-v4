@@ -295,7 +295,8 @@
     .editor-topbar {
       background: var(--white);
       border: 1.5px solid var(--border);
-      border-radius: 10px;
+      border-top: none;
+      border-radius: 0 0 10px 10px;
       padding: 14px 20px;
       margin-bottom: 22px;
       display: flex;
@@ -304,9 +305,9 @@
       flex-wrap: wrap;
       gap: 12px;
       position: sticky;
-      top: 76px;
+      top: 66px;
       z-index: 150;
-      box-shadow: 0 8px 24px rgba(11, 31, 51, 0.06);
+      box-shadow: 0 10px 26px rgba(11, 31, 51, 0.08);
     }
 
     /* STEP TABS */
@@ -452,12 +453,18 @@
     }
 
     /* =========================================================================
-       WORD / GOOGLE DOCS STYLE VISUAL RICH TEXT EDITOR (NO HTML TAGS!)
+       WORD / GOOGLE DOCS STYLE VISUAL RICH TEXT EDITOR + STICKY SIDEBAR
        ========================================================================= */
+    .writer-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 20px;
+      align-items: start;
+    }
+
     .wysiwyg-wrapper {
       border: 1.5px solid #CBD5E1;
       border-radius: 9px;
-      overflow: hidden;
       background: var(--white);
     }
 
@@ -466,31 +473,58 @@
       box-shadow: 0 0 0 3px rgba(0, 86, 167, 0.1);
     }
 
-    .wysiwyg-toolbar {
-      background: #F1F5F9;
-      border-bottom: 1.5px solid #CBD5E1;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
+    .writer-sticky-sidebar {
       position: sticky;
-      top: 142px;
-      z-index: 90;
+      top: 146px;
+      z-index: 110;
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(11, 31, 51, 0.07);
+    }
+
+    .sidebar-group-title {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin: 12px 0 7px 0;
+    }
+
+    .sidebar-group-title:first-child {
+      margin-top: 0;
+    }
+
+    .sidebar-tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .sidebar-tools-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
     }
 
     .tool-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: flex-start;
+      gap: 7px;
+      width: 100%;
       font-family: var(--font-body);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--ink);
       background: var(--white);
-      border: 1px solid #CBD5E1;
-      border-radius: 5px;
-      padding: 6px 11px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 8px 11px;
       cursor: pointer;
       transition: all 140ms ease;
     }
@@ -499,13 +533,7 @@
       background: var(--blue);
       color: var(--white);
       border-color: var(--blue);
-    }
-
-    .tool-sep {
-      width: 1px;
-      height: 22px;
-      background: #CBD5E1;
-      margin: 0 4px;
+      transform: translateY(-1px);
     }
 
     /* Inside the Visual Editor — looks identical to the actual website blog! */
@@ -845,65 +873,72 @@
           </div>
         </div>
 
-        <!-- Visual Document Editor (Like Word / Google Docs) -->
+        <!-- Visual Document Editor (Like Word / Google Docs) + Sticky Controls Sidebar -->
         <div class="studio-card">
           <div class="studio-card-title">
             <span>Article Content</span>
-            <span class="field-hint">Type or paste directly from Word / Google Docs — highlight text to format</span>
+            <span class="field-hint">Type or paste directly from Word / Google Docs — formatting controls stay pinned on the right sidebar</span>
           </div>
           <p class="studio-card-sub">
-            <strong>Tip:</strong> Any line you format as <strong>Section Heading (H2)</strong> automatically creates a section in the sticky <em>"On This Page"</em> sidebar!
+            <strong>Tip:</strong> Highlight any text and click a button in the <strong>Sticky Formatting Sidebar</strong> on the right. Every <strong>H2 Section Heading</strong> automatically adds a link to the <em>"On This Page"</em> sidebar!
           </p>
 
-          <div class="wysiwyg-wrapper">
-            <!-- Formatting Toolbar -->
-            <div class="wysiwyg-toolbar">
-              <button type="button" class="tool-btn" onclick="formatDoc('formatBlock', 'P')" title="Normal Paragraph">
-                Paragraph
-              </button>
-              <button type="button" class="tool-btn" onclick="formatDoc('formatBlock', 'H2')" title="Main Section Heading (Adds to Sidebar TOC)">
-                <strong>H2</strong> Section Heading
-              </button>
-              <button type="button" class="tool-btn" onclick="formatDoc('formatBlock', 'H3')" title="Sub-heading">
-                <strong>H3</strong> Sub-heading
-              </button>
-
-              <span class="tool-sep"></span>
-
-              <button type="button" class="tool-btn" onclick="formatDoc('bold')" title="Bold (Ctrl+B)">
-                <strong>B</strong> Bold
-              </button>
-              <button type="button" class="tool-btn" onclick="formatDoc('italic')" title="Italic (Ctrl+I)">
-                <em>I</em> Italic
-              </button>
-
-              <span class="tool-sep"></span>
-
-              <button type="button" class="tool-btn" onclick="formatDoc('insertUnorderedList')" title="Bullet Points">
-                &bull; Bullet List
-              </button>
-              <button type="button" class="tool-btn" onclick="formatDoc('insertOrderedList')" title="Numbered List">
-                1. Numbered List
-              </button>
-
-              <span class="tool-sep"></span>
-
-              <button type="button" class="tool-btn" onclick="addEditorLink()" title="Add Clickable Link">
-                &#128279; Add Link
-              </button>
-              <button type="button" class="tool-btn" onclick="formatDoc('removeFormat')" title="Clear Formatting">
-                Clear Format
-              </button>
+          <div class="writer-split-grid">
+            <!-- LEFT: Visual Editable Document Canvas -->
+            <div class="wysiwyg-wrapper">
+              <div id="visualEditor" class="wysiwyg-canvas" contenteditable="true" spellcheck="true"></div>
             </div>
 
-            <!-- Visual Editable Area -->
-            <div id="visualEditor" class="wysiwyg-canvas" contenteditable="true" spellcheck="true"></div>
+            <!-- RIGHT: Sticky Formatting & Outline Sidebar (Always Visible While Scrolling!) -->
+            <aside class="writer-sticky-sidebar" aria-label="Sticky Formatting Controls">
+              <div class="sidebar-group-title">1. Headings &amp; Text</div>
+              <div class="sidebar-tools-stack">
+                <button type="button" class="tool-btn" onmousedown="event.preventDefault();formatDoc('formatBlock', 'P')" title="Normal Paragraph">
+                  <span>&para;</span> Normal Paragraph
+                </button>
+                <button type="button" class="tool-btn" onmousedown="event.preventDefault();formatDoc('formatBlock', 'H2')" title="Main Section Heading (Adds to Sidebar TOC)">
+                  <strong>H2</strong> Section Heading
+                </button>
+                <button type="button" class="tool-btn" onmousedown="event.preventDefault();formatDoc('formatBlock', 'H3')" title="Sub-heading">
+                  <strong>H3</strong> Sub-heading
+                </button>
+              </div>
 
-            <!-- Auto-Detected Table of Contents Bar -->
-            <div class="auto-toc-bar">
-              <strong>Auto "On This Page" Sidebar Links:</strong>
-              <div id="autoTocChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
-            </div>
+              <div class="sidebar-group-title">2. Text Emphasis</div>
+              <div class="sidebar-tools-grid">
+                <button type="button" class="tool-btn" onmousedown="event.preventDefault();formatDoc('bold')" title="Bold (Ctrl+B)">
+                  <strong>B</strong> Bold
+                </button>
+                <button type="button" class="tool-btn" onmousedown="event.preventDefault();formatDoc('italic')" title="Italic (Ctrl+I)">
+                  <em>I</em> Italic
+                </button>
+              </div>
+
+              <div class="sidebar-group-title">3. Bullet &amp; Number Lists</div>
+              <div class="sidebar-tools-stack">
+                <button type="button" class="tool-btn" onmousedown="event.preventDefault();formatDoc('insertUnorderedList')" title="Bullet Points">
+                  <span>&bull;</span> Bullet Point List
+                </button>
+                <button type="button" class="tool-btn" onmousedown="event.preventDefault();formatDoc('insertOrderedList')" title="Numbered List">
+                  <span>1.</span> Numbered List
+                </button>
+              </div>
+
+              <div class="sidebar-group-title">4. Links &amp; Reset</div>
+              <div class="sidebar-tools-grid">
+                <button type="button" class="tool-btn" onmousedown="event.preventDefault();addEditorLink()" title="Add Clickable Link">
+                  &#128279; Add Link
+                </button>
+                <button type="button" class="tool-btn" onmousedown="event.preventDefault();formatDoc('removeFormat')" title="Clear Formatting">
+                  Clear Style
+                </button>
+              </div>
+
+              <div class="sidebar-group-title" style="margin-top:16px;padding-top:12px;border-top:1px solid #CBD5E1;">
+                Auto "On This Page" Sections
+              </div>
+              <div id="autoTocChips" style="display:flex;flex-direction:column;gap:5px;margin-top:6px;"></div>
+            </aside>
           </div>
         </div>
 
